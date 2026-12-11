@@ -18,3 +18,4 @@ for (const { book, quantity } of cart.getItems()) {
 }
 console.log(`Total: ${cart.total()} € for ${cart.itemCount()} books`);
 console.log('Run `npm start` again: the cart keeps growing, because it is reloaded from disk.');
+

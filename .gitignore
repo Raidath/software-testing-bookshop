@@ -2,5 +2,7 @@ node_modules/
 coverage/
 dist/
 .DS_Store
-tests/
 data/
+# Fichiers de diagnostic Java
+hs_err_pid*.log
+replay_pid*.log
