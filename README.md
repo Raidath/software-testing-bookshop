@@ -1,41 +1,130 @@
-# 📚 Bookshop — a playground for learning software testing
+# 📚 Bookshop – Projet de tests logiciels
 
-A tiny bookshop in **TypeScript** (OOP), used as support material to learn software testing.
-Carts are saved as JSON files (no database).
+## Présentation du projet
 
-## Getting started
+Bookshop est une petite application de gestion de librairie développée en **TypeScript**, avec une approche orientée objet (POO).
+
+Ce projet a été réalisé dans le cadre d'un exercice d'apprentissage du **test logiciel**. Il permet de mettre en pratique les tests unitaires et les tests d'intégration sur une application manipulant des livres, des clients et des paniers.
+
+Les paniers sont enregistrés sous forme de fichiers JSON sur le système de fichiers, sans utilisation de base de données.
+
+## Objectifs du projet
+
+- Mettre en pratique les principes de la programmation orientée objet.
+- Écrire des tests unitaires pour vérifier le comportement des différentes classes.
+- Réaliser des tests d'intégration pour vérifier le fonctionnement de plusieurs composants ensemble.
+- Tester les opérations de sauvegarde et de chargement de données.
+- Mesurer la couverture du code avec un outil de couverture de tests.
+
+## Technologies utilisées
+
+- **TypeScript** : langage de programmation.
+- **Vitest** : framework de tests automatisés.
+- **Node.js** : environnement d'exécution.
+- **JSON** : format de sauvegarde des paniers.
+- **Git et GitHub** : gestion du code source et versionnement.
+
+## Fonctionnalités principales
+
+| Classe | Description |
+|---|---|
+| `Book` | Gestion des livres : ISBN, titre, auteur et prix, avec validation des données. |
+| `Customer` | Gestion des clients à partir de leur adresse e-mail. |
+| `Cart` | Gestion des paniers : ajout, suppression, calcul des quantités et du total, vidage du panier. |
+| `StorageService` | Sauvegarde, chargement et suppression des paniers au format JSON. |
+
+## Organisation des tests
+
+Les tests sont répartis en trois ensembles :
+
+- **Tests unitaires** : vérification du comportement des classes individuellement.
+- **Tests d'intégration** : vérification du fonctionnement de plusieurs classes ensemble.
+- **Tests de sauvegarde** : vérification de l'enregistrement et du chargement des paniers avec le véritable système de fichiers.
+
+### Structure des tests
+
+```text
+tests/
+├── Book.test.ts
+├── Cart.test.ts
+├── unit/
+│   └── Customer.test.ts
+└── integration/
+    └── StorageService.test.ts
+```
+
+Les tests d'intégration utilisent des dossiers temporaires afin d'isoler les données de chaque test et de supprimer les fichiers créés après leur exécution.
+
+## Installation et exécution
+
+Cloner le dépôt :
+
+```bash
+git clone https://github.com/Raidath/software-testing-bookshop.git
+cd software-testing-bookshop
+```
+
+Installer les dépendances :
 
 ```bash
 npm install
-npm start                 # runs a small demo (src/main.ts): carts are saved in ./data
-npm test                  # runs all tests (Vitest, same API as Jest)
-npm run test:unit         # unit tests only
-npm run test:integration  # integration tests only (real file system)
-npm run test:watch        # re-runs tests on every change
-npm run test:coverage     # coverage report
 ```
 
-## Code
+Lancer la démonstration de l'application :
 
-| File | What it does |
-|---|---|
-| [src/Book.ts](src/Book.ts) | A book: ISBN, title, author, price. ISBN and title are required, and the price must be > 0. |
-| [src/Customer.ts](src/Customer.ts) | A customer, identified by an email address. The email is validated and stored in lowercase. |
-| [src/Cart.ts](src/Cart.ts) | A customer's cart: add (merges duplicates), remove, item count, total, clear. |
-| [src/StorageService.ts](src/StorageService.ts) | Saves, loads and deletes carts as JSON files (one file per customer). The folder is passed in through the constructor. |
-
-## Tests
-
-```
-tests/
-├── unit/          # one class at a time, in memory
-└── integration/   # several real classes + the real file system
+```bash
+npm start
 ```
 
-[tests/integration/StorageService.test.ts](tests/integration/StorageService.test.ts) runs `StorageService`, `Cart`, `Book` and `Customer` together against real files. Each test:
+## Exécution des tests
 
-1. creates its own **empty temporary folder** (`beforeEach`),
-2. saves and loads carts in it,
-3. **deletes the folder** afterwards (`afterEach`).
+Lancer tous les tests :
 
-This keeps the tests independent: no test depends on files left behind by another one or by `npm start`.
+```bash
+npm test
+```
+
+Lancer uniquement les tests unitaires :
+
+```bash
+npm run test:unit
+```
+
+Lancer uniquement les tests d'intégration :
+
+```bash
+npm run test:integration
+```
+
+Exécuter les tests en mode surveillance :
+
+```bash
+npm run test:watch
+```
+
+Générer le rapport de couverture :
+
+```bash
+npm run test:coverage
+```
+
+## Résultats des tests
+
+Lors de la dernière exécution de la commande `npm run test:coverage` :
+
+| Indicateur | Résultat |
+|---|---:|
+| Fichiers de tests réussis | 4 / 4 |
+| Tests réussis | 19 / 19 |
+| Couverture des instructions | 96 % |
+| Couverture des branches | 94,11 % |
+| Couverture des fonctions | 95 % |
+| Couverture des lignes | 95,23 % |
+
+## Auteur
+
+**Raïdath ALI**
+
+Étudiante en Master 1 – Architecture et Développement Logiciel.
+
+[Mon profil GitHub](https://github.com/Raidath)
